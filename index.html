@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#141414" />
+        <title>SpaceTen API — Справочник</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                color-scheme: dark;
+                --bg: #141414;
+                --surface: #19191c;
+                --surface-2: #161618;
+                --surface-3: #202024;
+                --border: #2b2b30;
+                --text: #e4e4e7;
+                --muted: #a1a1aa;
+                --white: #fff;
+                --blue: #60a5fa;
+                --green: #4ade80;
+                --red: #f87171;
+                --purple: #c4b5fd;
+                --mono: "JetBrains Mono", monospace;
+                --sans: "Inter", sans-serif;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background: var(--bg);
+                color: var(--text);
+                font-family: var(--sans);
+                font-size: 15px;
+                line-height: 1.65;
+                padding: 48px 24px 100px;
+            }
+
+            .doc-container {
+                max-width: 820px;
+                margin: 0 auto;
+            }
+
+            .badges {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .badge {
+                background: #27272a;
+                color: var(--muted);
+                border: 1px solid #323236;
+                border-radius: 999px;
+                padding: 3px 10px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            h1 {
+                color: var(--white);
+                font-size: 34px;
+                line-height: 1.2;
+                letter-spacing: -1px;
+                margin-bottom: 12px;
+            }
+
+            .lead {
+                color: #a1a1aa;
+                font-size: 16px;
+                margin-bottom: 36px;
+            }
+
+            h2 {
+                color: var(--white);
+                font-size: 22px;
+                letter-spacing: -0.4px;
+                margin: 40px 0 16px;
+            }
+
+            h3 {
+                color: var(--white);
+                font-size: 17px;
+                margin: 24px 0 12px;
+            }
+
+            p {
+                margin-bottom: 12px;
+            }
+
+            code,
+            pre {
+                font-family: var(--mono);
+            }
+
+            code {
+                background: #262629;
+                color: #e4e4e7;
+                border: 1px solid #343438;
+                border-radius: 5px;
+                padding: 2px 6px;
+                font-size: 12.5px;
+                overflow-wrap: anywhere;
+            }
+
+            .quick-list {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                padding-left: 22px;
+                margin-bottom: 36px;
+            }
+
+            .quick-list li {
+                color: #d4d4d8;
+            }
+
+            .quick-list strong {
+                color: white;
+            }
+
+            .endpoint {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                margin-bottom: 14px;
+                overflow: hidden;
+                transition: border-color 0.2s;
+            }
+
+            .endpoint[open] {
+                border-color: #414149;
+            }
+
+            .endpoint-summary {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 15px 18px;
+                cursor: pointer;
+                list-style: none;
+                user-select: none;
+                min-height: 58px;
+            }
+
+            .endpoint-summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .endpoint-summary::after {
+                content: "+";
+                color: #71717a;
+                font-size: 20px;
+                margin-left: 4px;
+                transition: transform 0.2s;
+            }
+
+            .endpoint[open] .endpoint-summary::after {
+                content: "−";
+            }
+
+            .endpoint-summary:hover {
+                background: var(--surface-3);
+            }
+
+            .method {
+                font-family: var(--mono);
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 8px;
+                border-radius: 5px;
+                flex-shrink: 0;
+                text-transform: uppercase;
+            }
+
+            .method.get {
+                background: rgba(59, 130, 246, 0.16);
+                color: var(--blue);
+                border: 1px solid rgba(59, 130, 246, 0.3);
+            }
+
+            .method.post {
+                background: rgba(34, 197, 94, 0.16);
+                color: var(--green);
+                border: 1px solid rgba(34, 197, 94, 0.3);
+            }
+
+            .path {
+                color: white;
+                font-family: var(--mono);
+                font-size: 13px;
+                font-weight: 600;
+                overflow-wrap: anywhere;
+            }
+
+            .summary-desc {
+                margin-left: auto;
+                color: var(--muted);
+                font-size: 12px;
+                text-align: right;
+            }
+
+            .endpoint-body {
+                background: var(--surface-2);
+                border-top: 1px solid var(--border);
+                padding: 20px;
+            }
+
+            .endpoint-desc {
+                color: #d4d4d8;
+                font-size: 14px;
+                margin-bottom: 18px;
+            }
+
+            .section-label {
+                color: var(--muted);
+                font-size: 11px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.7px;
+                margin: 22px 0 10px;
+            }
+
+            .section-label:first-child {
+                margin-top: 0;
+            }
+
+            .param-list {
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+                margin-bottom: 16px;
+            }
+
+            .param-row {
+                display: flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 8px;
+                background: #1d1d21;
+                border: 1px solid #29292e;
+                border-radius: 7px;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+            .param-row > span:last-child {
+                color: #d4d4d8;
+            }
+
+            .param-type {
+                color: #a1a1aa;
+                font-family: var(--mono);
+                font-size: 11px;
+            }
+
+            .param-req {
+                color: var(--red);
+                font-size: 10px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .param-opt {
+                color: #71717a;
+                font-size: 10px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            .response {
+                position: relative;
+                background: #111113;
+                border: 1px solid #2a2a2e;
+                border-radius: 8px;
+                margin-top: 8px;
+                overflow: hidden;
+            }
+
+            .response pre {
+                padding: 15px 16px;
+                overflow-x: auto;
+                font-size: 12px;
+                line-height: 1.7;
+                color: #d4d4d8;
+                white-space: pre;
+            }
+
+            .response pre code {
+                background: none;
+                border: none;
+                padding: 0;
+                font-size: inherit;
+                color: inherit;
+            }
+
+            .k {
+                color: #93c5fd;
+            }
+            .s {
+                color: #86efac;
+            }
+            .n {
+                color: #fca5a5;
+            }
+            .b {
+                color: #c4b5fd;
+            }
+            .c {
+                color: #71717a;
+            }
+
+            .status {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-family: var(--mono);
+                font-size: 11px;
+                font-weight: 700;
+                padding: 4px 9px;
+                border-radius: 5px;
+                border: 1px solid;
+            }
+
+            .status.success {
+                color: var(--green);
+                background: rgba(34, 197, 94, 0.08);
+                border-color: rgba(34, 197, 94, 0.2);
+            }
+
+            .status.error {
+                color: var(--red);
+                background: rgba(239, 68, 68, 0.08);
+                border-color: rgba(239, 68, 68, 0.2);
+            }
+
+            .status.info {
+                color: var(--blue);
+                background: rgba(59, 130, 246, 0.08);
+                border-color: rgba(59, 130, 246, 0.2);
+            }
+
+            .err-box,
+            .info-box {
+                padding: 12px 15px;
+                border-radius: 0 7px 7px 0;
+                margin-top: 14px;
+                font-size: 13px;
+            }
+
+            .err-box {
+                border-left: 3px solid #ef4444;
+                background: rgba(239, 68, 68, 0.07);
+            }
+
+            .info-box {
+                border-left: 3px solid #3b82f6;
+                background: rgba(59, 130, 246, 0.07);
+                color: #d4d4d8;
+            }
+
+            .info-box strong {
+                color: var(--blue);
+            }
+
+            .err-box strong {
+                color: var(--red);
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+                margin-bottom: 16px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 12.5px;
+                min-width: 540px;
+            }
+
+            th {
+                background: #202024;
+                color: #a1a1aa;
+                text-align: left;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                font-weight: 700;
+            }
+
+            td,
+            th {
+                padding: 11px 13px;
+                border-bottom: 1px solid #29292e;
+                vertical-align: top;
+            }
+
+            td {
+                color: #d4d4d8;
+            }
+
+            tr:last-child td {
+                border-bottom: none;
+            }
+
+            td code {
+                white-space: nowrap;
+            }
+
+            .auth-note {
+                margin-top: 20px;
+                padding: 18px;
+                background: #19191c;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+            }
+
+            .auth-note h3 {
+                margin-top: 0;
+            }
+
+            .auth-note p:last-child {
+                margin-bottom: 0;
+            }
+
+            .footer {
+                margin-top: 52px;
+                padding-top: 20px;
+                border-top: 1px solid var(--border);
+                color: #71717a;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            @media (max-width: 600px) {
+                body {
+                    padding: 28px 14px 60px;
+                    font-size: 14px;
+                }
+
+                h1 {
+                    font-size: 29px;
+                }
+
+                .endpoint-summary {
+                    flex-wrap: wrap;
+                    gap: 9px;
+                    padding: 13px;
+                }
+
+                .summary-desc {
+                    width: 100%;
+                    margin-left: 0;
+                    text-align: left;
+                    order: 3;
+                }
+
+                .endpoint-summary::after {
+                    margin-left: auto;
+                }
+
+                .endpoint-body {
+                    padding: 14px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="doc-container">
+            <div class="badges">
+                <span class="badge">API v1.0</span>
+                <span class="badge">Unofficial documentation</span>
+            </div>
+
+            <h1>SpaceTen API</h1>
+            <p class="lead">
+                Неофициальный справочник API SpaceTen: аутентификация,
+                регистрация и публичные методы.
+            </p>
+
+            <!-- QUICK START -->
+
+            <h2>Быстрый старт</h2>
+
+            <ul class="quick-list">
+                <li>
+                    <strong>Base URL:</strong>
+                    <code>https://144.31.192.138/api/v1</code>
+                    (при запросах напрямую по IP отключите проверку SSL).
+                </li>
+
+                <li>
+                    <strong>Обязательные заголовки:</strong>
+                    сервер ожидает <code>X-Spaceten-Request: 1</code>, а также
+                    <code>Origin</code> и <code>Referer</code> хоста
+                    <code>https://144.31.192.138</code>.
+                </li>
+
+                <li>
+                    <strong>Ошибки:</strong>
+                    возвращаются в формате FastAPI — JSON с ключом
+                    <code>detail</code>.
+                </li>
+
+                <li>
+                    <strong>Регистрация:</strong>
+                    состоит из двух шагов.
+                    <code>POST /auth/register</code> выдаёт <code>ticket</code>,
+                    а
+                    <code>POST /auth/register/confirm</code>
+                    проверяет код из письма. Код действует 10 минут.
+                </li>
+            </ul>
+
+            <!-- AUTHENTICATION -->
+
+            <h2>Аутентификация</h2>
+
+            <!-- CAPTCHA -->
+
+            <details class="endpoint">
+                <summary class="endpoint-summary">
+                    <span class="method get">GET</span>
+                    <span class="path">/auth/captcha</span>
+                    <span class="summary-desc">Получение капчи</span>
+                </summary>
+
+                <div class="endpoint-body">
+                    <p class="endpoint-desc">
+                        Возвращает UUID капчи и изображение 6-значного кода в
+                        формате Base64.
+                    </p>
+
+                    <div class="section-label">Ответ</div>
+                    <span class="status success">200 OK</span>
+
+                    <div class="response">
+                        <pre><code>{
+  <span class="k">"id"</span>: <span class="s">"be7d35af-a1fa-4505-b248-8ddf82c97336"</span>,
+  <span class="k">"image"</span>: <span class="s">"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..."</span>
+}</code></pre>
+                    </div>
+                </div>
+            </details>
+
+            <!-- РЕГИСТРАЦИЯ -->
+
+            <details class="endpoint" open>
+                <summary class="endpoint-summary">
+                    <span class="method post">POST</span>
+                    <span class="path">/auth/register</span>
+                    <span class="summary-desc">Регистрация — запрос кода</span>
+                </summary>
+
+                <div class="endpoint-body">
+                    <p class="endpoint-desc">
+                        Проверяет данные регистрационной формы и отправляет код
+                        подтверждения на электронную почту. При успешном запросе
+                        возвращает временный
+                        <code>ticket</code>.
+                    </p>
+
+                    <div class="section-label">
+                        Тело запроса · application/json
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Поле</th>
+                                    <th>Тип</th>
+                                    <th>Обязательно</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>email</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>
+                                        Gmail-адрес. Логин от 6 до 30 символов:
+                                        буквы, цифры и точки. Без
+                                        <code>+</code> алиасов.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><code>display_name</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>Отображаемое имя, до 25 символов.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>username</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-opt">Нет</span></td>
+                                    <td>Никнейм для ссылки, до 15 символов.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>password</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>Пароль, до 128 символов.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>captcha</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>6 символов с изображения капчи.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>captcha_id</code></td>
+                                    <td>string (UUID)</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>
+                                        Идентификатор капчи из
+                                        <code>/auth/captcha</code>.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><code>agree</code></td>
+                                    <td>boolean</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>
+                                        Подтверждение правил: <code>true</code>.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Примечание:</strong>
+                        сервер может принимать адреса других почтовых сервисов,
+                        несмотря на ограничение Gmail в тексте ошибки.
+                        Рекомендуемый порядок: зарегистрироваться с
+                        <code>@gmail.com</code>, а после создания аккаунта
+                        изменить почту в настройках:
+                        <a
+                            href="https://144.31.192.138/settings"
+                            style="color: #93c5fd"
+                            >Настройки аккаунта</a
+                        >.
+                    </div>
+
+                    <div class="section-label">Успешный ответ</div>
+                    <span class="status success">200 OK</span>
+
+                    <div class="response">
+                        <pre><code>{
+  <span class="k">"ticket"</span>: <span class="s">"aCEseQqMI-OrLAGR0-D8Dd1FdmfjExK7g5KvsUckoSg"</span>
+}</code></pre>
+                    </div>
+
+                    <div class="section-label">Возможная ошибка</div>
+                    <span class="status error">422 Unprocessable Entity</span>
+
+                    <div class="response">
+                        <pre><code>{
+  <span class="k">"detail"</span>: <span class="s">"Enter a gmail.com address with 6-30 letters, digits or dots and no + alias."</span>
+}</code></pre>
+                    </div>
+                </div>
+            </details>
+
+            <!-- REGISTER CONFIRM -->
+
+            <details class="endpoint">
+                <summary class="endpoint-summary">
+                    <span class="method post">POST</span>
+                    <span class="path">/auth/register/confirm</span>
+                    <span class="summary-desc"
+                        >Регистрация — подтверждение</span
+                    >
+                </summary>
+
+                <div class="endpoint-body">
+                    <p class="endpoint-desc">
+                        Завершает создание аккаунта, сверяя
+                        <code>ticket</code> и код подтверждения, полученный по
+                        электронной почте.
+                    </p>
+
+                    <div class="section-label">
+                        Тело запроса · application/json
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Поле</th>
+                                    <th>Тип</th>
+                                    <th>Обязательно</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>ticket</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>
+                                        Токен, полученный на первом шаге из
+                                        <code>POST /auth/register</code>.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><code>code</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>
+                                        Код подтверждения из письма, до 16
+                                        символов. Действует 10 минут.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-label">Успешный ответ</div>
+                    <span class="status success">201 Created</span>
+
+                    <div class="response">
+                        <pre><code>{
+  <span class="k">"id"</span>: <span class="s">"string"</span>,
+  <span class="k">"username"</span>: <span class="s">"string"</span>,
+  <span class="k">"display_name"</span>: <span class="s">"string"</span>,
+  <span class="k">"role"</span>: <span class="s">"member"</span>,
+  <span class="k">"verified"</span>: <span class="b">false</span>,
+  <span class="k">"support_badge"</span>: <span class="b">false</span>
+}</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Примечание:</strong>
+                        для обычного пользователя значение поля
+                        <code>role</code> — <code>member</code>.
+                    </div>
+
+                    <div class="section-label">Возможная ошибка</div>
+                    <span class="status error">400 Bad Request</span>
+
+                    <div class="response">
+                        <pre><code>{
+  <span class="k">"detail"</span>: <span class="s">"Invalid or expired email code."</span>
+}</code></pre>
+                    </div>
+                </div>
+            </details>
+
+            <!-- ЛОГИН -->
+
+            <details class="endpoint">
+                <summary class="endpoint-summary">
+                    <span class="method post">POST</span>
+                    <span class="path">/auth/login</span>
+                    <span class="summary-desc">Вход в аккаунт</span>
+                </summary>
+
+                <div class="endpoint-body">
+                    <p class="endpoint-desc">
+                        Выполняет аутентификацию пользователя по электронной
+                        почте, паролю и решённой капче.
+                    </p>
+
+                    <div class="section-label">
+                        Тело запроса · application/json
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Поле</th>
+                                    <th>Тип</th>
+                                    <th>Обязательно</th>
+                                    <th>Описание</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>email</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>Электронная почта аккаунта.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>password</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>Пароль пользователя.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>captcha</code></td>
+                                    <td>string</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>6 символов с изображения капчи.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>captcha_id</code></td>
+                                    <td>string (UUID)</td>
+                                    <td><span class="param-req">Да</span></td>
+                                    <td>
+                                        Идентификатор капчи из
+                                        <code>/auth/captcha</code>.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="section-label">Успешный ответ</div>
+                    <span class="status success">200 OK</span>
+
+                    <div class="response">
+                        <pre><code>{
+  <span class="k">"id"</span>: <span class="s">"string"</span>,
+  <span class="k">"username"</span>: <span class="s">"string"</span>,
+  <span class="k">"display_name"</span>: <span class="s">"string"</span>,
+  <span class="k">"role"</span>: <span class="s">"string"</span>,
+  <span class="k">"verified"</span>: <span class="b">false</span>,
+  <span class="k">"support_badge"</span>: <span class="b">false</span>
+}</code></pre>
+                    </div>
+                </div>
+            </details>
+
+            <!-- АВТОРИЗОВАННЫЕ ЗАПРОСЫ -->
+
+            <h2>Дальнейшее использование</h2>
+
+            <div class="auth-note">
+                <h3>Авторизованные запросы</h3>
+                <p>
+                    После успешного входа через
+                    <code>POST /auth/login</code> мы получаем токен для
+                    верификации пользователя.
+                </p>
+            </div>
+
+            <!-- РАБОТА С ТОКЕНОМ -->
+
+            <h2>Авторизация запросов</h2>
+
+            <div class="auth-note">
+                <h3>Получение сессионного токена</h3>
+
+                <p>
+                    После успешной аутентификации через
+                    <code>POST /auth/login</code> сервер автоматически создаёт
+                    пользовательскую сессию и возвращает её в HTTP-заголовке
+                    <code>Set-Cookie</code>.
+                </p>
+
+                <div class="section-label">Заголовок ответа</div>
+
+                <div class="response">
+                    <pre><code>Set-Cookie: __Host-spaceten=SESSION_TOKEN;
+            HttpOnly;
+            Max-Age=2592000;
+            Path=/;
+            SameSite=lax;
+            Secure</code></pre>
+                </div>
+
+                <div class="section-label">Параметры cookie</div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Значение</th>
+                                <th>Описание</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>HttpOnly</code></td>
+                                <td>Включён</td>
+                                <td>Cookie недоступна через JavaScript.</td>
+                            </tr>
+                            <tr>
+                                <td><code>Max-Age</code></td>
+                                <td>2592000</td>
+                                <td>Срок жизни cookie — 30 дней.</td>
+                            </tr>
+                            <tr>
+                                <td><code>Path</code></td>
+                                <td><code>/</code></td>
+                                <td>Действует для всех путей хоста.</td>
+                            </tr>
+                            <tr>
+                                <td><code>SameSite</code></td>
+                                <td><code>Lax</code></td>
+                                <td>
+                                    Ограничивает отправку cookie в cross-site
+                                    запросах.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>Secure</code></td>
+                                <td>Включён</td>
+                                <td>Cookie передаётся только по HTTPS.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box">
+                    <strong>Важно:</strong>
+                    фактическая сессия хранится в cookie
+                    <code>__Host-spaceten</code>. Это не Bearer-токен: его не
+                    нужно передавать в заголовке Authorization.
+                </div>
+            </div>
+
+            <div class="auth-note">
+                <h3>Использование сессионного токена</h3>
+
+                <p>
+                    Для каждого авторизованного запроса необходимо передавать
+                    полученную после входа cookie
+                    <code>__Host-spaceten</code>.
+                </p>
+
+                <div class="section-label">Заголовок запроса</div>
+
+                <div class="response">
+                    <pre><code>Cookie: __Host-spaceten=SESSION_TOKEN</code></pre>
+                </div>
+
+                <p style="margin-top: 14px">
+                    Если используется HTTP-клиент с поддержкой cookie jar,
+                    сохранение и отправка cookie могут выполняться
+                    автоматически. В противном случае необходимо самостоятельно
+                    сохранять значение cookie из <code>Set-Cookie</code> и
+                    передавать его в последующих запросах.
+                </p>
+
+                <div class="err-box">
+                    <strong>Внимание:</strong>
+                    не публикуйте сессионную cookie и не передавайте её третьим
+                    лицам. Она предоставляет доступ к пользовательской сессии.
+                </div>
+            </div>
+
+            <div class="footer">
+                SpaceTen API · v1.0 · Unofficial documentation
+            </div>
+        </div>
+    </body>
+</html>
