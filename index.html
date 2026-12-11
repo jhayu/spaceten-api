@@ -117,6 +117,42 @@
                         >
                     </a>
                 </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Аккаунт, люди и лента</div>
+                    <a
+                        class="nav-link"
+                        href="#ep-me-requests"
+                        data-filter="get /me/requests запросы входящие"
+                    >
+                        <span class="nav-badge get">GET</span>
+                        <span class="nav-path-short">/me/requests</span>
+                    </a>
+                    <a
+                        class="nav-link"
+                        href="#ep-people"
+                        data-filter="get /people люди пользователи"
+                    >
+                        <span class="nav-badge get">GET</span>
+                        <span class="nav-path-short">/people</span>
+                    </a>
+                    <a
+                        class="nav-link"
+                        href="#ep-entries"
+                        data-filter="get /entries записи бюллетени"
+                    >
+                        <span class="nav-badge get">GET</span>
+                        <span class="nav-path-short">/entries</span>
+                    </a>
+                    <a
+                        class="nav-link"
+                        href="#ep-support-donations"
+                        data-filter="get /support/donations донаты поддержка"
+                    >
+                        <span class="nav-badge get">GET</span>
+                        <span class="nav-path-short">/support/donations</span>
+                    </a>
+                </div>
             </aside>
 
             <div class="main-wrap">
@@ -900,6 +936,189 @@ X-Spaceten-Request: 1</code></pre>
                                     >["e6bee625-47a1-4c7f-8d84-d1cee1dd1317"]</code
                                 >).
                             </div>
+                        </div>
+                    </details>
+
+                    <h2 id="feed-account-section">Аккаунт, люди и лента</h2>
+
+                    <details class="endpoint" id="ep-me-requests">
+                        <summary class="endpoint-summary">
+                            <span class="method get">GET</span>
+                            <span class="path">/me/requests</span>
+                            <span class="summary-desc"
+                                >Запросы текущего пользователя</span
+                            >
+                        </summary>
+                        <div class="endpoint-body">
+                            <p class="endpoint-desc">
+                                Возвращает запросы, связанные с текущим
+                                авторизованным аккаунтом.
+                            </p>
+                            <div class="section-label">Query-параметры</div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Тип</th>
+                                            <th>Обязательно</th>
+                                            <th>Описание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>direction</code></td>
+                                            <td>string</td>
+                                            <td>
+                                                <span class="param-opt"
+                                                    >Нет</span
+                                                >
+                                            </td>
+                                            <td>
+                                                Направление запросов (в примере:
+                                                <code>incoming</code>).
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>page</code></td>
+                                            <td>integer</td>
+                                            <td>
+                                                <span class="param-opt"
+                                                    >Нет</span
+                                                >
+                                            </td>
+                                            <td>
+                                                Номер страницы пагинации (в
+                                                примере: <code>1</code>).
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="endpoint" id="ep-people">
+                        <summary class="endpoint-summary">
+                            <span class="method get">GET</span>
+                            <span class="path">/people</span>
+                            <span class="summary-desc"
+                                >Список пользователей</span
+                            >
+                        </summary>
+                        <div class="endpoint-body">
+                            <p class="endpoint-desc">
+                                Возвращает подборку или список пользователей
+                                платформы.
+                            </p>
+                            <div class="section-label">Query-параметры</div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Тип</th>
+                                            <th>Обязательно</th>
+                                            <th>Описание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>limit</code></td>
+                                            <td>integer</td>
+                                            <td>
+                                                <span class="param-opt"
+                                                    >Нет</span
+                                                >
+                                            </td>
+                                            <td>
+                                                Ограничение количества элементов
+                                                в ответе (в примере:
+                                                <code>4</code>).
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="endpoint" id="ep-entries">
+                        <summary class="endpoint-summary">
+                            <span class="method get">GET</span>
+                            <span class="path">/entries</span>
+                            <span class="summary-desc">Записи и бюллетени</span>
+                        </summary>
+                        <div class="endpoint-body">
+                            <p class="endpoint-desc">
+                                Возвращает записи пользователей с возможностью
+                                фильтрации по типу и автору.
+                            </p>
+                            <div class="section-label">Query-параметры</div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Тип</th>
+                                            <th>Обязательно</th>
+                                            <th>Описание</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>kind</code></td>
+                                            <td>string</td>
+                                            <td>
+                                                <span class="param-opt"
+                                                    >Нет</span
+                                                >
+                                            </td>
+                                            <td>
+                                                Тип записи (в примере:
+                                                <code>bulletin</code>).
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>compact</code></td>
+                                            <td>boolean</td>
+                                            <td>
+                                                <span class="param-opt"
+                                                    >Нет</span
+                                                >
+                                            </td>
+                                            <td>
+                                                Компактный формат выдачи (в
+                                                примере: <code>true</code>).
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>author</code></td>
+                                            <td>string (UUID)</td>
+                                            <td>
+                                                <span class="param-opt"
+                                                    >Нет</span
+                                                >
+                                            </td>
+                                            <td>UUID автора записей.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="endpoint" id="ep-support-donations">
+                        <summary class="endpoint-summary">
+                            <span class="method get">GET</span>
+                            <span class="path">/support/donations</span>
+                            <span class="summary-desc">Поддержка и донаты</span>
+                        </summary>
+                        <div class="endpoint-body">
+                            <p class="endpoint-desc">
+                                Возвращает информацию о донатах и поддержке
+                                проекта.
+                            </p>
                         </div>
                     </details>
 
